@@ -291,6 +291,7 @@ Esta seção descreve os artefatos de infraestrutura do projeto e como instalar/
 ### Em Desenvolvimento
 
 ```bash
+make dot-env
 make docker-build
 make k3d-create
 make tf-apply-all
@@ -302,6 +303,7 @@ make kubectl-pods
 ### Em Produção
 
 ```bash
+make dot-env
 make docker-build
 make k3d-create
 make tf-apply-all
