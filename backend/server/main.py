@@ -1,16 +1,12 @@
 import os
-from dotenv import load_dotenv
-from pathlib import Path
 
 from fastapi import FastAPI
 from database import Base, engine
 from routers.users import router as users_router
 
-ROOT_DIR = Path(__file__).resolve().parents[2]
+from dotenv import load_dotenv
 
-ENV_PATH = ROOT_DIR / ".env"
-
-load_dotenv(dotenv_path=ENV_PATH)
+load_dotenv()
 
 ENV_TYPE = os.getenv("ENV_TYPE", "dev")
 

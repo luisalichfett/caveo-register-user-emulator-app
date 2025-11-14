@@ -59,7 +59,8 @@ help:
 
 .PHONY: dot-env
 dot-env:
-	cp .env.example .env
+	cp .env.example backend/.env
+	cp .env.example frontend/.env
 
 .PHONY: docker-build-frontend
 docker-build-frontend:
