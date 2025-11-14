@@ -57,6 +57,10 @@ help:
 	@echo "  $(BOLD)$(PURPLE)kubectl-prod-pods         $(GREEN)Listar pods no cluster PROD$(RESET)"
 	@echo ""
 
+.PHONY: dot-env
+dot-env:
+	cp .env.example .env
+
 .PHONY: docker-build-frontend
 docker-build-frontend:
 	docker build \
@@ -177,7 +181,7 @@ k3d-delete-registry:
 	fi
 
 .PHONY: k3d-delete
-k3d-delete: k3d-delete-dev k3d-delete-prod
+k3d-delete: k3d-delete-registry k3d-delete-dev k3d-delete-prod
 
 .PHONY: k3d-import-dev
 k3d-import-dev:
